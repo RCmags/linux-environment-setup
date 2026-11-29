@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort Visualization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e17;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #4fc3f7, #81d4fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #78909c;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 16px;
+            padding: 14px 20px;
+            background: #111827;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        #startBtn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+        }
+
+        #startBtn:hover {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+
+        #startBtn:disabled {
+            background: #374151;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        #resetBtn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+        }
+
+        #resetBtn:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+        }
+
+        #stopBtn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff;
+        }
+
+        #stopBtn:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-group label {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        input[type="range"] {
+            width: 140px;
+            accent-color: #4fc3f7;
+        }
+
+        .info-bar {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .info-item {
+            background: #111827;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+
+        .info-item span {
+            font-weight: 700;
+            color: #4fc3f7;
+        }
+
+        .visualization {
+            width: 95vw;
+            max-width: 900px;
+            height: 340px;
+            background: #0d1117;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px 10px 0;
+            gap: 2px;
+            position: relative;
+        }
+
+        .bar {
+            width: 28px;
+            background: #3b82f6;
+            border-radius: 4px 4px 0 0;
+            transition: background 0.15s, height 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .bar .value {
+            position: absolute;
+            top: -22px;
+            font-size: 0.7rem;
+            color: #9ca3af;
+            font-weight: 600;
+        }
+
+        .bar.comparing {
+            background: linear-gradient(to top, #f59e0b, #fbbf24);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+        }
+
+        .bar.swapping {
+            background: linear-gradient(to top, #ef4444, #f87171);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+        }
+
+        .bar.sorted {
+            background: linear-gradient(to top, #22c55e, #4ade80);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        }
+
+        .bar.min-element {
+            background: linear-gradient(to top, #a855f7, #c084fc);
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+        }
+
+        .bar.current {
+            background: linear-gradient(to top, #06b6d4, #22d3ee);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+        }
+
+        .algorithm-info {
+            margin-top: 20px;
+            padding: 16px 24px;
+            background: #111827;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            max-width: 700px;
+            width: 95vw;
+        }
+
+        .algorithm-info h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #4fc3f7;
+        }
+
+        .algorithm-info p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #9ca3af;
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .step-text {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #111827;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+            max-width: 700px;
+            width: 95vw;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-text span {
+            color: #4fc3f7;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bubble Sort Visualization</h1>
+    <p class="subtitle">Watch how Bubble Sort sorts an array step by step</p>
+
+    <div class="controls">
+        <button id="startBtn">▶ Start Sort</button>
+        <button id="stopBtn">⏹ Stop</button>
+        <button id="resetBtn">↻ New Array</button>
+        <div class="slider-group">
+            <label>Speed:</label>
+            <input type="range" id="speedSlider" min="1" max="100" value="50">
+            <span id="speedValue">50</span>
+        </div>
+        <div class="slider-group">
+            <label>Size:</label>
+            <input type="range" id="sizeSlider" min="5" max="40" value="20">
+            <span id="sizeValue">20</span>
+        </div>
+    </div>
+
+    <div class="info-bar">
+        <div class="info-item">Comparisons: <span id="comparisons">0</span></div>
+        <div class="info-item">Swaps: <span id="swaps">0</span></div>
+        <div class="info-item">Passes: <span id="passes">0</span></div>
+        <div class="info-item">Status: <span id="status">Ready</span></div>
+    </div>
+
+    <div class="visualization" id="visualization"></div>
+
+    <div class="step-text" id="stepText">
+        Press <span>"Start Sort"</span> to begin the Bubble Sort visualization.
+    </div>
+
+    <div class="algorithm-info">
+        <h3>How Bubble Sort Works</h3>
+        <p>
+            Bubble Sort repeatedly steps through the array, comparing adjacent elements and swapping them if they are in the wrong order.
+            Each pass "bubbles" the largest unsorted element to its correct position at the end.
+            The algorithm repeats until no more swaps are needed.
+        </p>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #3b82f6;"></div>
+                Unsorted (default)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #06b6d4;"></div>
+                Current element
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f59e0b;"></div>
+                Comparing pair
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ef4444;"></div>
+                Swapping
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #22c55e;"></div>
+                Sorted (placed)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #a855f7;"></div>
+                Largest in pass
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const visualization = document.getElementById('visualization');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        const sizeSlider = document.getElementById('sizeSlider');
+        const sizeValue = document.getElementById('sizeValue');
+        const comparisonsEl = document.getElementById('comparisons');
+        const swapsEl = document.getElementById('swaps');
+        const passesEl = document.getElementById('passes');
+        const statusEl = document.getElementById('status');
+        const stepText = document.getElementById('stepText');
+
+        let array = [];
+        let bars = [];
+        let sorting = false;
+        let stopped = false;
+        let comparisons = 0;
+        let swaps = 0;
+        let passes = 0;
+        let animationId = null;
+
+        speedSlider.addEventListener('input', () => {
+            speedValue.textContent = speedSlider.value;
+        });
+
+        sizeSlider.addEventListener('input', () => {
+            if (sorting) return;
+            sizeValue.textContent = sizeSlider.value;
+            resetVisualization();
+            generateArray();
+            renderBars();
+        });
+
+        startBtn.addEventListener('click', () => {
+            if (sorting) return;
+            sorting = true;
+            stopped = false;
+            startBtn.disabled = true;
+            resetBtn.disabled = true;
+            statusEl.textContent = 'Sorting...';
+            stepText.innerHTML = 'Starting Bubble Sort...';
+            bubbleSort();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            stopped = true;
+            sorting = false;
+            startBtn.disabled = false;
+            resetBtn.disabled = false;
+            statusEl.textContent = 'Stopped';
+            stepText.innerHTML = 'Sorting <span>stopped</span>. Press "Start Sort" to continue with a new array.';
+        });
+
+        resetBtn.addEventListener('click', () => {
+            resetVisualization();
+            generateArray();
+            renderBars();
+        });
+
+        function resetVisualization() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            comparisons = 0;
+            swaps = 0;
+            passes = 0;
+            comparisonsEl.textContent = '0';
+            swapsEl.textContent = '0';
+            passesEl.textContent = '0';
+            statusEl.textContent = 'Ready';
+            stepText.innerHTML = 'Press <span>"Start Sort"</span> to begin the Bubble Sort visualization.';
+            startBtn.disabled = false;
+            resetBtn.disabled = false;
+            sorting = false;
+            stopped = false;
+        }
+
+        function generateArray() {
+            const size = parseInt(sizeSlider.value);
+            array = [];
+            for (let i = 0; i < size; i++) {
+                array.push(Math.floor(Math.random() * 95) + 5);
+            }
+        }
+
+        function renderBars() {
+            visualization.innerHTML = '';
+            bars = [];
+            const maxVal = Math.max(...array);
+            const barWidth = Math.max(12, Math.floor((800 - (array.length * 3)) / array.length));
+
+            array.forEach((val, idx) => {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                const height = (val / maxVal) * 280;
+                bar.style.height = height + 'px';
+                bar.style.width = barWidth + 'px';
+
+                const valueLabel = document.createElement('div');
+                valueLabel.className = 'value';
+                valueLabel.textContent = val;
+                bar.appendChild(valueLabel);
+
+                visualization.appendChild(bar);
+                bars.push(bar);
+            });
+        }
+
+        function getDelay() {
+            const speed = parseInt(speedSlider.value);
+            return Math.max(5, 300 - (speed * 2.8));
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function bubbleSort() {
+            const n = array.length;
+            let sortedCount = 0;
+
+            for (let i = 0; i < n - 1; i++) {
+                passes++;
+                passesEl.textContent = passes;
+                let swapped = false;
+
+                stepText.innerHTML = `Pass <span>${passes}</span>: Beginning inner loop. Index 0 to ${n - 1 - i}.`;
+                await sleep(getDelay());
+
+                for (let j = 0; j < n - 1 - i; j++) {
+                    // Highlight comparing pair
+                    bars[j].className = 'bar comparing';
+                    bars[j + 1].className = 'bar comparing';
+
+                    comparisons++;
+                    comparisonsEl.textContent = comparisons;
+
+                    stepText.innerHTML = `Comparing index <span>${j}</span> (val: <span>${array[j]}</span>) and <span>${j + 1}</span> (val: <span>${array[j + 1]}</span>)...`;
+                    await sleep(getDelay());
+
+                    if (array[j] > array[j + 1]) {
+                        // Highlight swap
+                        bars[j].className = 'bar swapping';
+                        bars[j + 1].className = 'bar swapping';
+
+                        // Swap in array
+                        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                        swaps++;
+                        swapsEl.textContent = swaps;
+                        swapped = true;
+
+                        // Update bar heights
+                        const maxVal = Math.max(...array);
+                        bars[j].style.height = (array[j] / maxVal) * 280 + 'px';
+                        bars[j + 1].style.height = (array[j + 1] / maxVal) * 280 + 'px';
+                        bars[j].querySelector('.value').textContent = array[j];
+                        bars[j + 1].querySelector('.value').textContent = array[j + 1];
+
+                        stepText.innerHTML = `<span>${array[j + 1]}</span> > <span>${array[j]}</span> → Swapped! New array: [${array.slice(0, n - i).join(', ')}...]`;
+                        await sleep(getDelay());
+                    }
+
+                    // Reset colors
+                    bars[j].className = 'bar current';
+                    bars[j + 1].className = 'bar current';
+                    await sleep(getDelay() / 2);
+
+                    bars[j].className = '';
+                    bars[j + 1].className = '';
+                }
+
+                // Mark the sorted element at the end
+                bars[n - 1 - i].className = 'bar sorted';
+                sortedCount++;
+
+                // Highlight the largest element found in this pass
+                if (swapped) {
+                    // Find the max element index in unsorted portion
+                    let maxIdx = 0;
+                    for (let k = 1; k < n - 1 - i; k++) {
+                        if (array[k] > array[maxIdx]) maxIdx = k;
+                    }
+                    bars[maxIdx].className = 'bar min-element';
+                }
+
+                stepText.innerHTML = `Pass <span>${passes}</span> complete. Element at index <span>${n - 1 - i}</span> is now sorted. ${swapped ? 'Swapped occurred.' : 'No swaps needed this pass.'}`;
+                await sleep(getDelay());
+
+                if (!swapped) {
+                    // Array is fully sorted
+                    for (let k = 0; k < n - 1 - i; k++) {
+                        bars[k].className = 'bar sorted';
+                    }
+                    stepText.innerHTML = `No swaps in pass <span>${passes}</span>. Array is fully sorted! ✅`;
+                    statusEl.textContent = 'Complete!';
+                    sorting = false;
+                    startBtn.disabled = false;
+                    resetBtn.disabled = false;
+                    return;
+                }
+
+                // Check if stopped
+                if (stopped) return;
+            }
+
+            // Mark all as sorted
+            for (let k = 0; k < n; k++) {
+                bars[k].className = 'bar sorted';
+            }
+            statusEl.textContent = 'Complete!';
+            stepText.innerHTML = `Sorting complete after <span>${passes}</span> passes, <span>${comparisons}</span> comparisons, and <span>${swaps}</span> swaps. ✅`;
+            sorting = false;
+            startBtn.disabled = false;
+            resetBtn.disabled = false;
+        }
+
+        // Initialize
+        generateArray();
+        renderBars();
+    </script>
+</body>
+</html>
