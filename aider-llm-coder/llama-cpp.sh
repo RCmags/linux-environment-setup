@@ -11,18 +11,23 @@ llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 
 # :: heavy models
 #llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp; relatively fast ~14 tk/s at times
-#llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL
-llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M
+#llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL # very slow yet smart
+#llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M # not as smart as qwen
+llama download -hf crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF
 
 # NOTE: 
 # - Set context window or model will eat up FULL context window (huge ram use!)
 # - Models are stored at `/home/user/.cache/huggingface/hub/`
+# - Use MTP where possible: https://unsloth.ai/docs/models/mtp#qwen3.6-mtp
 
 # Models:
+# :: full models
 # https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
 # https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF
-# https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF
 # https://huggingface.co/unsloth/Inkling-2-Mini-GGUF
+# :: expert pruned models (smaller, similar speed)
+# https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF
+# https://huggingface.co/crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF
 
 # Aider configuration
 # https://mljourney.com/how-to-use-aider-with-a-local-llm/
@@ -34,11 +39,13 @@ source ~/.bashrc
 # Default port: http://127.0.0.1:9931 
 
 # Store presets in home folder:
+# See: https://github.com/ggml-org/llama.cpp/blob/master/docs/preset.md
 cp models.ini ~/models.ini
 cp .aider.model.metadata.json ~/.aider.model.metadata.json
 
 # run aider
 # :: serve model
+# See: https://llama.app/docs/serve
 llama serve --models-preset ~/models.ini #--port 9931
 
 # :: run harness
