@@ -1,6 +1,6 @@
 {
   "openai/qwen36": {
-    "max_input_tokens": 32768,
+    "max_input_tokens": 16384,
     "input_cost_per_token": 0,
     "output_cost_per_token": 0,
     "litellm_provider": "openai",
@@ -21,21 +21,21 @@
     "mode": "chat"
   },
   "openai/inkling2": {
-    "max_input_tokens": 32768,
+    "max_input_tokens": 16384,
     "input_cost_per_token": 0,
     "output_cost_per_token": 0,
     "litellm_provider": "openai",
     "mode": "chat"
   },
   "openai/glm47": {
-    "max_input_tokens": 32768,
+    "max_input_tokens": 16384,
     "input_cost_per_token": 0,
     "output_cost_per_token": 0,
     "litellm_provider": "openai",
     "mode": "chat"
   },
   "openai/qwen36-reap": {
-    "max_input_tokens": 32768,
+    "max_input_tokens": 16384,
     "input_cost_per_token": 0,
     "output_cost_per_token": 0,
     "litellm_provider": "openai",
