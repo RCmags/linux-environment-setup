@@ -10,12 +10,13 @@ llama download -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M
 llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 
 # :: heavy models
-#llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp
+#llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp; relatively fast ~14 tk/s at times
 #llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL
 llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M
 
-# NOTE: Set context window or model will eat up FULL context window (huge ram use!)
-# Exit with cntl+C
+# NOTE: 
+# - Set context window or model will eat up FULL context window (huge ram use!)
+# - Models are stored at `/home/user/.cache/huggingface/hub/`
 
 # Models:
 # https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
