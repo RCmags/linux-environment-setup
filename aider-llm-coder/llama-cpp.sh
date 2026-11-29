@@ -13,12 +13,16 @@ llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 #llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp; relatively fast ~14 tk/s at times
 #llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL # very slow yet smart
 #llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M # not as smart as qwen
+
+# :: heavy model with decoder
 llama download -hf crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF
+llama download -hf Alittlehammmer/Qwen3.6-35B-A3B-DFlash-GGUF-llama.cpp:Q4_K_M
 
 # NOTE: 
 # - Set context window or model will eat up FULL context window (huge ram use!)
 # - Models are stored at `/home/user/.cache/huggingface/hub/`
 # - Use MTP where possible: https://unsloth.ai/docs/models/mtp#qwen3.6-mtp
+# Quantize Kv cache: https://openclawdc.com/blog/kv-cache-quantization-q8-vs-q4-vram/
 
 # Models:
 # :: full models
