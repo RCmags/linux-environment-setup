@@ -3,12 +3,13 @@
 curl -LsSf https://llama.app/install.sh | sh
 
 llama cli -cl # display models @ ~/.cache/huggingface
-llama cli -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M #--spec-type draft-mtp --spec-draft-n-max 2 --jinja -ngl 99 -c 16384 --port 8080 -fa -ngl
-llama cli -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M #--spec-type draft-mtp --spec-draft-n-max 2 --jinja -ngl 99 -c 16384 --port 8080 -fa --ngl
+llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp
+llama download -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M #--spec-type draft-mtp --spec-draft-n-max 2 --jinja -ngl 99 -c 16384 --port 8080 -fa on 
+llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 
 # NOTE: Set context window or model will eat up FULL context window (huge ram use!)
-
 # Exit with cntl+C
+
 # Models:
 # https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
 # https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF
@@ -17,11 +18,21 @@ llama cli -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M #--spec-type draft-mtp --spec-d
 # https://mljourney.com/how-to-use-aider-with-a-local-llm/
 
 echo 'export OPENAI_API_KEY=dummy' >> ~/.bashrc
-echo 'export OPENAI_API_BASE=http://127.0.0.1:8090/v1/' >> ~/.bashrc
+echo 'export OPENAI_API_BASE=http://127.0.0.1:9931/v1/' >> ~/.bashrc
 source ~/.bashrc
 
-# ^ alternative url
-# http://localhost:8080/v1
+# Default port: http://127.0.0.1:9931 
+
+# Store presets in home folder:
+cp models.ini ~/models.ini
+cp .aider.model.metadata.json ~/.aider.model.metadata.json
 
 # run aider
-aider --model openai/Qwen3.6-35B-A3B-MTP-GGUF
+# :: serve model
+llama serve --models-preset ~/models.ini #--port 9931
+
+# :: run harness
+aider --model openai/gemma4-e2b
+
+
+
