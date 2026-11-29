@@ -11,8 +11,8 @@ llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 
 # :: heavy models
 #llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp; relatively fast ~14 tk/s at times
-#llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL # very slow yet smart
 #llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M # not as smart as qwen
+#llama download -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF # very slow yet smart
 
 # :: heavy model with decoder
 llama download -hf crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF
@@ -28,7 +28,7 @@ llama download -hf Alittlehammmer/Qwen3.6-35B-A3B-DFlash-GGUF-llama.cpp:Q4_K_M
 # :: full models
 # https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
 # https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF
-# https://huggingface.co/unsloth/Inkling-2-Mini-GGUF
+# https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
 # :: expert pruned models (smaller, similar speed)
 # https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF
 # https://huggingface.co/crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF
