@@ -1,11 +1,18 @@
 # See: https://llama.app/docs/installation
 # Enable MTP: https://unsloth.ai/docs/models/mtp#gemma-4-mtp
+
 curl -LsSf https://llama.app/install.sh | sh
 
 llama cli -cl # display models @ ~/.cache/huggingface
-llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp
-llama download -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M #--spec-type draft-mtp --spec-draft-n-max 2 --jinja -ngl 99 -c 16384 --port 8080 -fa on 
+
+# :: light models
+llama download -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M 
 llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
+
+# :: heavy models
+#llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M # run with mtp
+#llama download -hf unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL
+llama download -hf unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF:UD-IQ2_M
 
 # NOTE: Set context window or model will eat up FULL context window (huge ram use!)
 # Exit with cntl+C
@@ -13,6 +20,8 @@ llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
 # Models:
 # https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF
 # https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF
+# https://huggingface.co/unsloth/GLM-4.7-Flash-REAP-23B-A3B-GGUF
+# https://huggingface.co/unsloth/Inkling-2-Mini-GGUF
 
 # Aider configuration
 # https://mljourney.com/how-to-use-aider-with-a-local-llm/
