@@ -1,6 +1,8 @@
 # Using pi-harness with ollama model
-# See; https://docs.pi.dev/latest/llama-cpp
+# See: https://pi.dev/
+curl -fsSL https://pi.dev/install.sh | sh
 
+# See: https://docs.pi.dev/latest/llama-cpp
 # enviroment variables
 echo 'export LLAMA_API_KEY=dummy' >> ~/.bashrc
 echo 'export LLAMA_BASE_URL=http://127.0.0.1:9931/v1/' >> ~/.bashrc
