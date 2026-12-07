@@ -5,5 +5,5 @@
 #model: ollama_chat/lfm2.5:latest
 
 # :: using llama-cpp
-model: openai/gemma4-e2b
-weak-model: openai/qwen35-08b
+model: openai/minicpm-a25
+weak-model: openai/minicpm-1b
