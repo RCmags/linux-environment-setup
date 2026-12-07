@@ -40,5 +40,19 @@
     "output_cost_per_token": 0,
     "litellm_provider": "openai",
     "mode": "chat"
+  },
+  "openai/minicpm-a25": {
+    "max_input_tokens": 32768,
+    "input_cost_per_token": 0,
+    "output_cost_per_token": 0,
+    "litellm_provider": "openai",
+    "mode": "chat"
+  }
+  "openai/minicpm-1b": {
+    "max_input_tokens": 16384,
+    "input_cost_per_token": 0,
+    "output_cost_per_token": 0,
+    "litellm_provider": "openai",
+    "mode": "chat"
   }
 }
