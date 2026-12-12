@@ -7,15 +7,15 @@ llama cli -cl # display models @ ~/.cache/huggingface
 
 # :: light models
 #llama download -hf unsloth/gemma-4-E2B-it-GGUF:Q4_K_M 
-#llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
-llama download -hf openbmb/MiniCPM5-1B-GGUF:Q4_K_M
+llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
+#llama download -hf openbmb/MiniCPM5-1B-GGUF:Q4_K_M
 
 # :: heavy models
-    # smaller and similar to qwen3.6
-llama download -hf openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M # -hff openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF
+    # smaller and similar to qwen3.6; overthinks on long context; stick to qwen
+#llama download -hf openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M # -hff openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF
 
     # run with mtp; relatively fast ~14 tk/s at times
-# llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M 
+llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M 
 
     # very slow yet smart; drafter can slow down tokens
 #llama download -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF -hff dspark-Inkling-2-Mini-Q8_0.gguf 
