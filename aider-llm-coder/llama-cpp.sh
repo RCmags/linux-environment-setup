@@ -46,6 +46,9 @@ llama download -hf openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M # -hff openbmb/MiniCPM
 # https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md
 # https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF
 # https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF
+# :: coding fine tune/ uncensored
+# https://huggingface.co/nokeepai/MiniCPM5-15B-A2.5B-Unbound
+
     # smaller models
 # https://huggingface.co/openbmb/MiniCPM5-1B-GGUF
 
