@@ -17,6 +17,9 @@ llama download -hf turintech/Qwen3.5-0.8B-Artemis-GGUF:Q4_K_M
     # run with mtp; relatively fast ~14 tk/s at times
 llama download -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ2_M 
 
+    # slow but very smart
+llama download -hf ukisai/Swift-Qwen4-35B-A3B-GGUF:IQ2_S
+
     # very slow yet smart; drafter can slow down tokens
 #llama download -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF -hff dspark-Inkling-2-Mini-Q8_0.gguf 
 
